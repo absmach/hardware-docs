@@ -1,3 +1,4 @@
+import type { ImageProps } from "fumadocs-core/framework";
 import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 import { ImageZoom } from "fumadocs-ui/components/image-zoom";
 import defaultMdxComponents from "fumadocs-ui/mdx";
@@ -12,8 +13,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
         <Pre>{props.children}</Pre>
       </CodeBlock>
     ),
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    img: ((props: any) => {
+    img: ((props: ImageProps) => {
       const src =
         typeof props.src === "string" ? assetPath(props.src) : props.src;
       return <ImageZoom {...props} src={src} />;
